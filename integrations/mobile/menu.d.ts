@@ -10,5 +10,5 @@ export interface Adapter {
  releaseInput():void; pause():void; resume():void; start():void; home():void
 }
 export function mountMenu(root:HTMLElement,game:Adapter):{
- pause():void; back():boolean; finish(result?:Result):void; destroy():void; readonly route:string; syncPlaying():void
+ pause():void; back():boolean; finish(result?:Result):void; destroy():void; readonly route:string; syncPlaying():void; setLocale(language:string):void
 }

@@ -48,7 +48,8 @@
   "loopcade": {
     "template": 13,
     "distribution": "guide.25",
-    "channel": "rc.1",
+    "version": "1.0.0",
+    "channel": "stable",
     "sdk": "1.5.1"
   },
   "engines": {

@@ -1,8 +1,8 @@
 {
   "$schema": "../schema/loopcade.schema.json",
   "kit": "1.5.1",
-  "id": "pati-kac",
-  "title": "Pati Kaç",
+  "id": "paw-dash",
+  "title": "Paw Dash",
   "version": "0.1.0",
   "target": "mobile",
   "orientation": "portrait",

@@ -1,65 +1,77 @@
-# Loopcade Kit
+<a id="loopcade-kit"></a>
 
-Kit RC 1 · SDK 1.5.1
+# Loopcade Kit · Roadmap
 
-[Türkçe başlangıç](BASLA.md) · [English quick start](README.md) · [HTML](roadmap.html)
+[English](#en) · [Türkçe](#tr) · [v1.0.0](https://github.com/Zeatrex01/loopcade-kit/releases/tag/v1.0.0) · [Kit](README.md)
 
-## Yol haritası · Oyununu kendi araçlarınla kur
+<a id="roadmap--build-a-game-with-your-own-tools"></a>
 
-Kit, geliştiriciye ve kodlama ajanına başlangıç örneği, modüler 2D motor ve isteğe bağlı kontroller sunar. Oyunun kuralları, çizimleri ve kayıtları senin projen içinde kalır.
+<a id="en"></a>
 
-**Yerelde geliştir ve oyna. Kontroller ve raporlar isteğe bağlıdır.**
+## From first tap to first score
 
-### Kit RC 1 · İki başlangıç yolu
+Loopcade is a browser arcade. The Kit helps you turn an idea into a playable 2D game and package it for Loopcade.
 
-- **Çalışan oyun veya prototip** — Bir kopyada SDK bağlantısını kontrol et. Motoru, kontrolleri, oyun kimliğini ve kayıt anahtarlarını koru. Mimari inceleme kaynakları değiştirmeden okur.
-- **Fikir veya erken taslak** — Önce eldeki dosyaları incele. Yeni klasörde Pati Kaç örneğini çalıştır. Kit’in 12 modülünden ihtiyacın olanları seç. Oyunun kurallarını ortak motordan ayrı tut.
-- **Yerel araçlar** — Web ve çevrimdışı paket oluşturabilirsin. Skor, yeniden başlatma, duraklatma, kare süresi, görseller ve Android USB denemelerini ihtiyacına göre seç.
-- **Engine · Dokunma ve sahneler** — Dokunuşları bağımsız izle. Sahne değiştiğinde dinleyicileri kaldır.
-- **Görsel ve animasyon** — Artbench ile yerel katalogda ara, Keyframe ile iskeleti veya hazır kare dizisini oynat. Spine Toolbox ile kaybolan kemik ve klipleri kontrol et. Bu araçlar oyun derlemesine kendiliğinden eklenmez.
-- **Oyun Koruması · Yerel kayıt** — Paketin ve dosyalarının SHA-256 özetlerini kaydet. Önceki sürümleri ve varsa geliştiricinin yayın beyanını ekle. Bir özet tek başına telif sahipliğini kanıtlamaz.
+![Kit 1.0.0 → Mobile play → Custom starters](roadmap-en.svg)
 
-### Öncelik 1 · Oyun uyumluluğu
+<a id="kit-rc-1--two-starting-points"></a>
 
-- **Cihaz desteği** — Dokunma, ekran dönüşü ve duraklatma sonrası devam desteğini iyileştir.
-- **Animasyon** — Farklı ekran yenileme hızlarında hareket ve temas zamanlamasını koru.
+| Available now | What you get |
+| --- | --- |
+| **Paw Dash** | A playable example with three lanes, touch input and keyboard controls. |
+| **2D engine** | Scenes, fixed time steps, audio and reusable objects. |
+| **SDK 1.5.1** | Round events, scores and pause controls. |
+| **Delivery** | Web and offline builds with optional local checks. |
 
-### Öncelik 2 · Aynı altyapıyı farklı oyunlarda kullan
+<a id="priority-1--game-compatibility"></a>
 
-- **Kit · Modül kurulumu** — Ajan seçilen modülleri ve sürümlerini yeni bir klasöre kurabilsin. Örneğin kimliği, görselleri ve kayıtları taşınmasın. Aynı kurulum ağsız oynanabilen bir paket de üretsin.
+### Next · Mobile play
 
-### Nerede takıldın?
+- **Input** — Keep touches reliable when the screen rotates or play resumes.
+- **Timing** — Check that collisions happen at the same moment across refresh rates.
 
-Kullandığın Kit sürümünü ve oyununu geliştirirken ihtiyaç duyduğun özelliği paylaş.
+<a id="priority-2--reuse-the-same-modules-across-games"></a>
 
-_Bu plan geri bildirimle değişebilir. Siteye ait özellikler bu paketin parçası değildir._
+### Later · Custom starters
 
-## Roadmap · Build a game with your own tools
+- **Module selection** — Start with selected engine modules in a clean folder, without the sample ID or artwork.
 
-The Kit gives developers and coding agents a sample, a modular 2D engine and optional checks. Game rules, artwork and saves stay in your project.
+<a id="where-did-you-get-stuck"></a>
 
-**Build and play locally. Checks and reports are optional.**
+[Development history](https://github.com/Zeatrex01/loopcade-kit/commits/main/) · [Get started](README.md)
 
-### Kit RC 1 · Two starting points
+<a id="yol-haritası--oyununu-kendi-araçlarınla-kur"></a>
 
-- **Working game or prototype** — Check the SDK integration on a copy. Preserve the engine, controls, game ID and save keys. The architecture review reads source files without changing them.
-- **Idea or early draft** — Inspect any existing files first. Run the Pati Kaç sample in a fresh folder. Pick the modules you need from the 12 available. Keep game rules separate from shared engine code.
-- **Local tools** — Build web and offline packages. Choose the checks you need for score submission, pause, frame timing, artwork and Android over USB.
-- **Engine · Input and scenes** — Track independent touches and release listeners when changing scenes.
-- **Art and animation** — Search a local Artbench catalog, play a Keyframe skeleton or frame strip, and compare bones and clips with Spine Toolbox. The game build never adds these tools automatically.
-- **Game protection · Local record** — Record package and file SHA-256 digests. Include selected prior versions and an optional publication statement. Digests alone cannot establish ownership.
+<a id="tr"></a>
 
-### Priority 1 · Game compatibility
+## İlk dokunuştan ilk skora
 
-- **Target devices** — Improve touch input, screen rotation and recovery after a pause.
-- **Animation** — Keep movement and contact timing consistent at different refresh rates.
+Loopcade, tarayıcıdan oyun oynayabildiğin bir platform. Kit ile fikrini oynanabilir bir 2D oyuna dönüştürüp Loopcade için paketleyebilirsin.
 
-### Priority 2 · Reuse the same modules across games
+![Kit 1.0.0 → Mobil oynanış → Özel başlangıç](roadmap-tr.svg)
 
-- **Kit · Module setup** — Let an agent install selected, pinned modules into a fresh folder. Leave sample IDs, artwork and saves behind. Verify that the same setup produces a playable offline build.
+<a id="kit-rc-1--iki-başlangıç-yolu"></a>
 
-### Where did you get stuck?
+| Yayında | İçerik |
+| --- | --- |
+| **Paw Dash** | Üç şeritli örnek oyunu dokunarak veya klavyeyle oyna. |
+| **2D motor** | Sahneler, sabit zaman adımları, ses ve yeniden kullanılabilir nesneler. |
+| **SDK 1.5.1** | Tur başlangıcı ve bitişi, skor gönderimi ve duraklatma. |
+| **Paketleme** | Web ve çevrimdışı çıktılar, isteğe bağlı yerel kontroller. |
 
-Tell us which Kit version you use and what would help you build your game.
+<a id="öncelik-1--oyun-uyumluluğu"></a>
 
-_Feedback may change these priorities. Website features are outside this package._
+### Sırada · Mobil oynanış
+
+- **Kontroller** — Ekran döndüğünde veya oyun devam ettiğinde dokunuşların doğru işlendiğini kontrol et.
+- **Zamanlama** — Farklı ekran yenileme hızlarında çarpışmaların aynı anda gerçekleşmesini sağla.
+
+<a id="öncelik-2--aynı-altyapıyı-farklı-oyunlarda-kullan"></a>
+
+### Daha sonra · Özel başlangıç
+
+- **Modül seçimi** — Örnek oyunun kimliğini ve görsellerini taşımadan seçtiğin modüllerle temiz bir klasörde başla.
+
+<a id="nerede-takıldın"></a>
+
+[Geliştirme geçmişi](https://github.com/Zeatrex01/loopcade-kit/commits/main/) · [Başlangıç](BASLA.md)

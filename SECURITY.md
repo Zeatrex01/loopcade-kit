@@ -12,4 +12,4 @@ Send it to support@loopcade.games with the subject "Security: Loopcade Kit", or 
 
 Problems with the Loopcade website or with a published game also go to the same address.
 
-Check the distribution, channel and SDK in `package.json` when reporting a beta issue. Website downloads may use an earlier distribution.
+Check the Kit version (loopcade.version) and SDK version (loopcade.sdk) in `package.json` when reporting an issue. Website downloads may use an earlier distribution.

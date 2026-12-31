@@ -121,5 +121,13 @@ export function mountMenu(root,game){
  doc.defaultView.addEventListener('pagehide',pause,listener)
  doc.addEventListener('keydown',e=>{if(!e.defaultPrevented&&e.key==='Escape'&&!e.repeat&&back())e.preventDefault()},listener)
  draw()
- return {pause,back,finish,syncPlaying(){if(page!=='play')to('play')},get route(){return page},destroy(){events.abort();root.replaceChildren();delete root.dataset.route}}
+ return {pause,back,finish,
+  setLocale(next){
+   // A language chosen in the game takes priority over a late host message.
+   if(game.languages||next===lang)return
+   lang=next
+   translate()
+   draw()
+  },
+  syncPlaying(){if(page!=='play')to('play')},get route(){return page},destroy(){events.abort();root.replaceChildren();delete root.dataset.route}}
 }

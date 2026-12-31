@@ -1,8 +1,7 @@
 import { sdk } from '../engine';
 
-/** Site language: Loopcade.host.locale ("tr" or "en"), filled after the site handshake (welcome).
-    Read every frame, so text switches language even if welcome arrives late. Default: Turkish. */
-export const isEN = (): boolean => /^en/i.test(sdk().host?.locale || '');
+/** The SDK prefers the site locale, then the browser language. */
+export const isEN = (): boolean => sdk().host?.language !== 'tr';
 
 /** Every game text in two languages: t('Turkish', 'English'). */
 export const t = (tr: string, en: string): string => (isEN() ? en : tr);

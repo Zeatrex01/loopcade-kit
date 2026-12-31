@@ -33,7 +33,7 @@ export class MenuScene extends Scene {
     const { width: w, height: h } = this.game;
     ctx.fillStyle = CONFIG.colors.text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const maxW = w - 48;
-    fitText(ctx, 'Pati Kaç', w / 2, h * 0.36, maxW, 800, 72);
+    fitText(ctx, this.game.manifest.title, w / 2, h * 0.36, maxW, 800, 72);
     if (!siteGate()) {   // the site shows its own start prompt
       ctx.globalAlpha = 0.6 + Math.sin(this.t * 4) * 0.4;
       fitText(ctx, t('Başlamak için dokun', 'Tap to start'), w / 2, h * 0.52, maxW, 500, 26); ctx.globalAlpha = 1;

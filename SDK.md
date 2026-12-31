@@ -59,7 +59,7 @@ Loopcade.save('checkpoint', checkpoint + 1);
 
 ## Run recording and replay
 
-A recording is game data, not video: the seed, the step rate and which action happened at which step. The Loopcade site does not replay rounds and does not store inputs, so a game needs neither. Recorded inputs stay useful on your own computer: `run.download()` saves a round. For that, record the inputs and use deterministic simulation. The engine provides this (`src/engine/FixedStep.ts`, `src/engine/RunRecorder.ts`); Pati Kaç example:
+A recording is game data, not video: the seed, the step rate and which action happened at which step. The Loopcade site does not replay rounds and does not store inputs, so a game needs neither. Recorded inputs stay useful on your own computer: `run.download()` saves a round. For that, record the inputs and use deterministic simulation. The engine provides this (`src/engine/FixedStep.ts`, `src/engine/RunRecorder.ts`); Paw Dash example:
 
 ```ts
 // src/main.ts

@@ -10,10 +10,11 @@ export function settings(game:Game){
  const root=document.createElement('div')
  root.className='lc-menu runner'
  document.body.append(root)
- const en=isEN()
+ const lang=()=>isEN()?'en':'tr'
+ document.documentElement.lang=lang()
  const menu=mountMenu(root,{
-   title:game.manifest.title,lang:en?'en':'tr',
-   labels:en?{play:'Play',back:'Back',pause:'Pause',paused:'Paused',settings:'Settings',graphics:'Graphics',
+   title:game.manifest.title,lang:lang(),
+   labels:(language):Record<string,string>=>language==='en'?{play:'Play',back:'Back',pause:'Pause',paused:'Paused',settings:'Settings',graphics:'Graphics',
      audio:'Audio',continue:'Resume',menu:'Home',leave:'Leave this round?',yes:'Leave',no:'Stay',
      reset:'Reset',unsaved:'Settings apply to this session only.'}:{},
    apply:p=>game.preferences(p.graphics,p.audio),
@@ -26,6 +27,10 @@ export function settings(game:Game){
      game.go(new MenuScene())
      game.holdMenu(false)
    }
+ })
+ window.Loopcade.on('welcome',()=>{
+   document.documentElement.lang=lang()
+   menu.setLocale(lang())
  })
  game.onScene=scene=>{
    if(scene instanceof PlayScene)menu.syncPlaying()

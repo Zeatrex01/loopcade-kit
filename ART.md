@@ -1,4 +1,6 @@
-# Optional art tools
+# Optional adapters for external tools
+
+The sample and the engine run independently. Skip this page unless you already use one of the tools below. These tools ship separately.
 
 Run these commands from the Kit folder with Node 22.15 or newer. None runs during a game build. Use trusted local checkouts only. Artbench, Keyframe and Toolbox commands execute code from the folders you supply. Never accept tool paths from uploaded game data.
 

@@ -25,7 +25,7 @@ To test a specific interaction, put `device-qa.json` next to package.json, outsi
 
 ```json
 {
-  "id": "pati-kac",
+  "id": "paw-dash",
   "version": "0.1.0",
   "name": "lane-change",
   "steps": [

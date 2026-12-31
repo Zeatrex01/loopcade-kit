@@ -1,152 +1,73 @@
 # Loopcade Kit
 
-**Kit guide.25 · SDK 1.5.1**
+[Download v1.0.0](https://github.com/Zeatrex01/loopcade-kit/archive/refs/tags/v1.0.0.zip) · [Roadmap](ROADMAP.md) · [Türkçe](BASLA.md) · [Loopcade](https://loopcade.games)
 
-[Download Kit + Engine](https://github.com/Zeatrex01/loopcade-kit/archive/refs/tags/guide.25-rc.1.zip) · [SDK only](https://github.com/Zeatrex01/loopcade-sdk/tree/main)
+[Loopcade](https://loopcade.games) is a web arcade. Players open a game in their browser, play a round and compete for scores on supported games. Developers build locally and submit a web package for review.
 
-New web games default to one score per round. Keep the best score and preferences in memory until reload. Existing games can keep their own data handling.
+<a id="local-by-default"></a>
 
-[Existing game → SDK](#add-the-sdk-to-a-game-you-already-have) · [New game → Kit + 2D Engine](#five-minute-start) · [SDK and Kit downloads](WORKFLOW.md#one-repository-plan)
+**Loopcade Kit** gives you a playable TypeScript game, a modular 2D engine and the Loopcade SDK. Use your own code editor or give a coding agent [START.md](START.md). You can play and build without an account, a dedicated game editor or a test report.
 
-[Türkçe başlangıç](BASLA.md) · [Roadmap / Yol haritası](ROADMAP.md) · [Offline roadmap](roadmap.html#en)
-
-Choose a starting point. Use the 2D sample for a new idea, or [add the SDK to an existing game](#add-the-sdk-to-a-game-you-already-have) while keeping your engine, controls and save keys. Work on a copy. For a read-only review, run `npm run architecture -- --src "../my-game/src"` in the installed Kit.
-
-Public Beta 1 remains available from the [original download](WORKFLOW.md#compatibility). Website access, hosted stress tests and publishing permissions are separate. The website download can still be an earlier release. For compatibility checks, this release uses `guide.25` in `package.json` under `loopcade.distribution`.
-
-Choose [Artbench, Keyframe or rig checks](ART.md) for art production. To keep a private record of a finished build, see [Game protection](PROTECTION.md). Both work independently of game builds.
-
-## Local by default
-
-Play or build a game without connecting an editor. Use tests, mobile plans and reports only when you want them. A missing or unreadable report does not prevent a build. A skipped test has no result.
-
-Keep the source repository separate from your game upload. Send only the web build you chose. Keep private logs, saves, device session URLs, API keys and inspection invitations out of game files, public issues and screenshots. The Kit does not install an editor connection. A read-only panel visit cannot upload or publish a game.
-
-<img src="public/shots/1.webp" width="200" alt="The sample game: a cat runs in three lanes, catches fish and avoids boxes">
+| Where are you starting? | First step |
+| --- | --- |
+| An idea or an early prototype | [Run Paw Dash](#five-minute-start) in a new folder. Change one rule and play again. |
+| A working game | [Connect the SDK](#add-the-sdk-to-a-game-you-already-have) on a copy. Keep your engine, controls and game ID. |
 
 ## Five-minute start
 
-You need [Node.js](https://nodejs.org) 22.15 or newer.
+Extract the [Kit ZIP](https://github.com/Zeatrex01/loopcade-kit/archive/refs/tags/v1.0.0.zip) and open a terminal beside `package.json`. Use [Node.js](https://nodejs.org) 22.15 or newer.
 
-1. Extract this release candidate into a new folder and open a terminal next to `package.json`.
-2. Install the tools once. You can play and build without a browser test, mobile plan or report.
+```sh
+npm ci
+npm run dev
+```
 
-   ```bash
-   npm ci
-   npm run build
-   ```
+<img src="public/cover.png" align="right" width="250" alt="Paw Dash, the included three-lane runner">
 
-3. Play the sample game. Open the address that the terminal prints.
+Open the local URL printed by Vite. In **Paw Dash**, tap left or right to catch fish and dodge boxes. Arrow keys work too.
 
-   ```bash
-   npm run dev
-   ```
+**Make your first change.** In [config.ts](src/game/config.ts), lower `startSpeed` from `420` to `320`. Restart the round and compare the pace. The sample uses English by default and switches to Turkish for Turkish players.
 
-   To open it on a phone in the same network, run `npm run dev -- --host` and use the network address.
-
-   Tap to start. Tap left or right to change lanes and catch fish. Try changing `startSpeed` in `src/game/config.ts` and start another round.
-
-4. For a local first-tap check, see [optional QA tools](QA.md).
+<br clear="right">
 
 ## Make it your game
 
-1. In `public/loopcade.json` set `id`, `title`, `target` (`mobile` or `pc`), `orientation` and `resolution`. Keep the `id` once players have the game.
-2. Replace `src/game/` with your game. Leave `src/engine/` and `public/loopcade/` as they are.
-3. Replace the sample art in `art/`. Adjust `loopcade.content.json` for custom settings ([CONTENT.md](CONTENT.md)).
-4. For a custom canvas or start button, see [QA.md](QA.md).
-5. Build with `npm run build` or `npm run build:offline`.
+| Layer | What you can use |
+| --- | --- |
+| [Game](src/game/) | Replace the sample rules, scenes and [artwork](CONTENT.md). |
+| [2D engine](src/engine/) | Choose the modules you need for input, scenes, audio, animation timing and object pooling. |
+| [SDK 1.5.1](SDK.md) | Connect to the host, handle pause and resume, and send a score once per round. |
+| [Optional checks](QA.md) | Inspect a round, frame times or [Android controls](DEVICE.md). Reports stay local. |
 
-You can use another engine. Phaser, PixiJS, Three.js and your own code all work, because the site needs only the SDK file and `loopcade.json`.
+The sample keeps preferences and the best score in memory until reload. Your game chooses how to handle progress.
 
 ## Add the SDK to a game you already have
 
-You do not need the template. In the folder that holds your built game's `index.html`:
-
-1. Copy `public/loopcade/sdk-1.5.1.js` from this kit to `loopcade/sdk-1.5.1.js`. Do not change the file: the site checks it.
-2. Load it before your own code:
-
-   ```html
-   <script src="./loopcade/sdk-1.5.1.js"></script>
-   ```
-
-3. Put a `loopcade.json` next to `index.html`:
-
-   ```json
-   {
-     "kit": "1.5.1",
-     "id": "my-game",
-     "title": "My Game",
-     "version": "1.0.0",
-     "target": "mobile",
-     "orientation": "portrait",
-     "resolution": { "width": 540, "height": 960 },
-     "cover": "cover.png"
-   }
-   ```
-
-4. Call the SDK in four places. `startLoop`, `stopLoop` and `canvas` stand for your own code:
-
-   ```js
-   await Loopcade.init({ canvas });       // once, when the game opens
-   Loopcade.on('pause', stopLoop);        // the site asks the game to stop
-   Loopcade.on('resume', startLoop);
-
-   Loopcade.play();                       // a round starts
-   Loopcade.end({ score });               // the round ends
-   ```
-
-5. To check an existing build, put a copy in a separate kit’s `dist/` folder and run `npm run verify`.
-
-All calls, saving, recording and downloads: [SDK.md](SDK.md).
+Start with the [integration guide](INTEGRATION.md) or get the [standalone SDK](https://github.com/Zeatrex01/loopcade-sdk). The SDK connects your existing game to Loopcade. You can keep your current renderer and build process.
 
 ## Prepare a game for submission
 
-The release candidate does not grant publishing access. If you have developer access, the following steps apply.
+Set your own ID, title, target and version in [loopcade.json](public/loopcade.json). Replace the sample cover and screenshots. Keep the manifest’s `kit` field aligned with the SDK script.
 
-1. Raise `version` in `public/loopcade.json`. You can check web packages with `npm run check` and downloadable ones with `npm run check:offline`.
-2. Zip the contents of `dist/` (or `dist-offline/`). `index.html` must be at the root of the ZIP.
-3. Upload the ZIP on the [developer page](https://loopcade.games/gelistirici.html), play the preview and send it for review.
-
-A game page needs these details before review:
-
-| Detail | Needed |
+| Command | Output |
 | --- | --- |
-| Name | 2 to 60 characters |
-| Short description, in Turkish and in English | 20 to 80 characters each |
-| Description, in Turkish and in English | 80 to 1000 characters each |
-| Genre | 1 to 4 from the site's list |
-| Cover | 1 image, 1280×800 |
-| Screenshots | 3 to 6. `npm run shots` takes them from your build |
+| `npm run build` | Web game in `dist/` |
+| `npm run build:offline` | Offline package in `dist-offline/` |
 
-A build can be at most 12 MiB unpacked. At 5 MiB or less it gets the Fast Open badge.
+Zip the **contents** of one output folder with `index.html` and `loopcade.json` at the root. With developer access, [upload the ZIP](https://loopcade.games/gelistirici.html), play the preview and submit it for review. Keep source files, private logs and device links out of the upload.
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run qa -- dist` | Optional first-tap check after building |
-| `npm run dev` | Opens the game while you work on it |
-| `npm run architecture` | Inspect editable JS or TS without executing it. See [Structure](STRUCTURE.md) for other layouts. |
-| `npm run check` | Builds `dist/` for the web and checks it |
-| `npm run check:offline` | Builds `dist-offline/`, which also works without a connection, and checks it |
-| `npm run shots` | Takes three screenshots for the game page |
-| `npm run device` | Tests the game on an Android phone over USB ([DEVICE.md](DEVICE.md)) |
-
-Vite prints "can't be bundled without type=module" for the SDK line. That is expected: the file has to stay as it is.
+Run `npm run modules -- list` to explore the engine. Use `npm run check` or `npm run check:offline` for an optional package check. For a phone on your local network, use `npm run dev -- --host` on a trusted network.
 
 ## More
 
-- [Optional art tools](ART.md) for Artbench catalog search, Keyframe playback and local rig checks.
-
-- [SDK.md](SDK.md): every SDK call, saving, run recording, offline packages and file limits
-- [MOBILE.md](MOBILE.md), [LAYOUTS.md](LAYOUTS.md), [SCENES.md](SCENES.md): phone menus, screen layouts and large scenes
-- [DEV-NOTES.md](DEV-NOTES.md): lets a tester's note carry the place in the game
+[Mobile UI](MOBILE.md) · [Scenes](SCENES.md) · [Project structure](STRUCTURE.md) · [Package records](PROTECTION.md) · [Versions](WORKFLOW.md#compatibility)
 
 ## Feedback
 
-Include the guide number, device, Node version and the smallest steps that reproduce the issue. A report is optional. Keep saves, screenshots with personal information, access codes and device URLs private. See [security reporting](SECURITY.md) for sensitive issues.
-
+[Report an issue](https://github.com/Zeatrex01/loopcade-kit/issues/new/choose) with your Kit version and steps to reproduce it. For sensitive issues, use [private reporting](SECURITY.md).
 
 ## License
 
-The Kit code and [Pati Kaç sample artwork](MEDIA.md) are available under the [MIT license](LICENSE). Retain the copyright and license notice. The Loopcade name and logo remain outside this grant. Use your own game’s cover and screenshots for a submission. Document replacement assets in [CONTENT.md](CONTENT.md).
+The Kit code and [Paw Dash sample artwork](MEDIA.md) are available under the [MIT license](LICENSE). Retain the copyright and license notice. The Loopcade name and logo remain outside this grant. Use your own game’s cover and screenshots for a submission. Document replacement assets in [CONTENT.md](CONTENT.md).
