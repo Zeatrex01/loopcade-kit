@@ -1,0 +1,57 @@
+{
+  "name": "loopcade-kit-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A web game built with Loopcade Kit",
+  "scripts": {
+    "dev": "node tools/audit-dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:standalone": "tsc --noEmit && vite build --mode standalone",
+    "preview": "vite preview",
+    "verify": "node tools/verify.mjs dist",
+    "check": "npm run build && node tools/budget.mjs dist && npm run verify",
+    "check:offline": "npm run build:offline && node tools/budget.mjs dist-offline && node tools/verify.mjs dist-offline --offline",
+    "shots": "node tools/shots.mjs dist public",
+    "review": "node tools/review.mjs",
+    "protection": "node tools/protection.mjs",
+    "rules": "node tools/budget.mjs --rules",
+    "budget": "node tools/budget.mjs",
+    "modules": "node tools/modules.mjs",
+    "perf": "node tools/perf.mjs",
+    "qa": "node tools/qa.mjs",
+    "qa:android": "node tools/qa.mjs --android",
+    "device": "npm run build:standalone -- --outDir .loopcade/device-dist && node tools/device/cli.mjs",
+    "audit": "node tools/audit.mjs",
+    "predev": "node tools/prepare.mjs",
+    "postbuild": "node tools/prepare.mjs --dist dist",
+    "check:mobile": "node tools/mobile-check.mjs",
+    "content:init": "node tools/content.mjs init",
+    "content:build": "node tools/content.mjs build",
+    "content:check": "node tools/content.mjs check",
+    "prebuild": "node tools/prepare.mjs",
+    "prebuild:standalone": "node tools/prepare.mjs",
+    "pictures": "node tools/pictures.mjs",
+    "assets": "node tools/assets.mjs",
+    "build:offline": "tsc --noEmit && node tools/offline.mjs",
+    "prebuild:offline": "node tools/prepare.mjs",
+    "postbuild:offline": "node tools/prepare.mjs --dist dist-offline",
+    "architecture": "node tools/architecture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.6",
+    "typescript": "5.6.3",
+    "vite": "6.4.6"
+  },
+  "license": "MIT",
+  "loopcade": {
+    "template": 13,
+    "distribution": "guide.25",
+    "channel": "rc.1",
+    "sdk": "1.5.1"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

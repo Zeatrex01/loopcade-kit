@@ -1,0 +1,137 @@
+{
+  "format": "loopcade-kit-roadmap/1",
+  "tr": {
+    "title": "Oyununu kendi araçlarınla kur",
+    "intro": "Kit, geliştiriciye ve kodlama ajanına başlangıç örneği, modüler 2D motor ve isteğe bağlı kontroller sunar. Oyunun kuralları, çizimleri ve kayıtları senin projen içinde kalır.",
+    "principle": "Yerelde geliştir ve oyna. Kontroller ve raporlar isteğe bağlıdır.",
+    "stages": [
+      {
+        "id": "beta",
+        "label": "Kit RC 1",
+        "title": "İki başlangıç yolu",
+        "items": [
+          [
+            "Çalışan oyun veya prototip",
+            "Bir kopyada SDK bağlantısını kontrol et. Motoru, kontrolleri, oyun kimliğini ve kayıt anahtarlarını koru. Mimari inceleme kaynakları değiştirmeden okur."
+          ],
+          [
+            "Fikir veya erken taslak",
+            "Önce eldeki dosyaları incele. Yeni klasörde Pati Kaç örneğini çalıştır. Kit’in 12 modülünden ihtiyacın olanları seç. Oyunun kurallarını ortak motordan ayrı tut."
+          ],
+          [
+            "Yerel araçlar",
+            "Web ve çevrimdışı paket oluşturabilirsin. Skor, yeniden başlatma, duraklatma, kare süresi, görseller ve Android USB denemelerini ihtiyacına göre seç."
+          ],
+          [
+            "Engine · Dokunma ve sahneler",
+            "Dokunuşları bağımsız izle. Sahne değiştiğinde dinleyicileri kaldır."
+          ],
+          [
+            "Görsel ve animasyon",
+            "Artbench ile yerel katalogda ara, Keyframe ile iskeleti veya hazır kare dizisini oynat. Spine Toolbox ile kaybolan kemik ve klipleri kontrol et. Bu araçlar oyun derlemesine kendiliğinden eklenmez."
+          ],
+          [
+            "Oyun Koruması · Yerel kayıt",
+            "Paketin ve dosyalarının SHA-256 özetlerini kaydet. Önceki sürümleri ve varsa geliştiricinin yayın beyanını ekle. Bir özet tek başına telif sahipliğini kanıtlamaz."
+          ]
+        ]
+      },
+      {
+        "id": "validation",
+        "label": "Öncelik 1",
+        "title": "Oyun uyumluluğu",
+        "items": [
+          [
+            "Cihaz desteği",
+            "Dokunma, ekran dönüşü ve duraklatma sonrası devam desteğini iyileştir."
+          ],
+          [
+            "Animasyon",
+            "Farklı ekran yenileme hızlarında hareket ve temas zamanlamasını koru."
+          ]
+        ]
+      },
+      {
+        "id": "later",
+        "label": "Öncelik 2",
+        "title": "Aynı altyapıyı farklı oyunlarda kullan",
+        "items": [
+          [
+            "Kit · Modül kurulumu",
+            "Ajan seçilen modülleri ve sürümlerini yeni bir klasöre kurabilsin. Örneğin kimliği, görselleri ve kayıtları taşınmasın. Aynı kurulum ağsız oynanabilen bir paket de üretsin."
+          ]
+        ]
+      }
+    ],
+    "feedback": "Nerede takıldın?",
+    "note": "Kullandığın Kit sürümünü ve oyununu geliştirirken ihtiyaç duyduğun özelliği paylaş.",
+    "scope": "Bu plan geri bildirimle değişebilir. Siteye ait özellikler bu paketin parçası değildir."
+  },
+  "en": {
+    "title": "Build a game with your own tools",
+    "intro": "The Kit gives developers and coding agents a sample, a modular 2D engine and optional checks. Game rules, artwork and saves stay in your project.",
+    "principle": "Build and play locally. Checks and reports are optional.",
+    "stages": [
+      {
+        "id": "beta",
+        "label": "Kit RC 1",
+        "title": "Two starting points",
+        "items": [
+          [
+            "Working game or prototype",
+            "Check the SDK integration on a copy. Preserve the engine, controls, game ID and save keys. The architecture review reads source files without changing them."
+          ],
+          [
+            "Idea or early draft",
+            "Inspect any existing files first. Run the Pati Kaç sample in a fresh folder. Pick the modules you need from the 12 available. Keep game rules separate from shared engine code."
+          ],
+          [
+            "Local tools",
+            "Build web and offline packages. Choose the checks you need for score submission, pause, frame timing, artwork and Android over USB."
+          ],
+          [
+            "Engine · Input and scenes",
+            "Track independent touches and release listeners when changing scenes."
+          ],
+          [
+            "Art and animation",
+            "Search a local Artbench catalog, play a Keyframe skeleton or frame strip, and compare bones and clips with Spine Toolbox. The game build never adds these tools automatically."
+          ],
+          [
+            "Game protection · Local record",
+            "Record package and file SHA-256 digests. Include selected prior versions and an optional publication statement. Digests alone cannot establish ownership."
+          ]
+        ]
+      },
+      {
+        "id": "validation",
+        "label": "Priority 1",
+        "title": "Game compatibility",
+        "items": [
+          [
+            "Target devices",
+            "Improve touch input, screen rotation and recovery after a pause."
+          ],
+          [
+            "Animation",
+            "Keep movement and contact timing consistent at different refresh rates."
+          ]
+        ]
+      },
+      {
+        "id": "later",
+        "label": "Priority 2",
+        "title": "Reuse the same modules across games",
+        "items": [
+          [
+            "Kit · Module setup",
+            "Let an agent install selected, pinned modules into a fresh folder. Leave sample IDs, artwork and saves behind. Verify that the same setup produces a playable offline build."
+          ]
+        ]
+      }
+    ],
+    "feedback": "Where did you get stuck?",
+    "note": "Tell us which Kit version you use and what would help you build your game.",
+    "scope": "Feedback may change these priorities. Website features are outside this package."
+  }
+}

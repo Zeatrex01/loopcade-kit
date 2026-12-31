@@ -1,0 +1,243 @@
+{
+  "format": "loopcade-engine-modules/1",
+  "sdk": "1.5.1",
+  "profiles": {
+    "sdk-only": [],
+    "2d": [
+      "game-loop",
+      "scene-graph",
+      "frame-sampler"
+    ],
+    "custom-3d": [
+      "sdk-bridge",
+      "fixed-step",
+      "frame-sampler"
+    ]
+  },
+  "modules": [
+    {
+      "id": "input",
+      "exports": [
+        "Input"
+      ],
+      "needs": [],
+      "description": "Action bindings for keyboard and pointer.",
+      "files": [
+        {
+          "path": "src/engine/Input.ts",
+          "sha256": "73a5e61dd48776c9cc231926e708d02a2bab84b7760bb808348e37c0092b39a7"
+        }
+      ]
+    },
+    {
+      "id": "fixed-step",
+      "exports": [
+        "FixedStep"
+      ],
+      "needs": [],
+      "description": "Fixed-step simulation; clamp elapsed time after pause.",
+      "files": [
+        {
+          "path": "src/engine/FixedStep.ts",
+          "sha256": "e336167e78f4c1f3eabdcd63c183b151b3ddad6d7fa1e9d41aa5dff3f8c95ebe"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "exports": [
+        "Assets"
+      ],
+      "needs": [],
+      "description": "Cache and load local images and audio.",
+      "files": [
+        {
+          "path": "src/engine/Assets.ts",
+          "sha256": "ce37bef54a454ad57cf40bada49aa28035e7a8865d3d02d656be597998cf6390"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "exports": [
+        "Audio"
+      ],
+      "needs": [
+        "assets"
+      ],
+      "description": "Sound, volume, user gesture and pause.",
+      "files": [
+        {
+          "path": "src/engine/Audio.ts",
+          "sha256": "6ace8053c6afbdef053a7b15c9d84606382e3aea9c18a9eb2b05012fa1e456b2"
+        }
+      ]
+    },
+    {
+      "id": "sdk-bridge",
+      "exports": [
+        "sdk"
+      ],
+      "needs": [],
+      "description": "Typed SDK bridge; the official browser SDK remains required.",
+      "files": [
+        {
+          "path": "src/engine/types.ts",
+          "sha256": "e9c30d0b1a78e99d6192eef617eb41cc220f2b5ee3287c32ef33cfe605fb1b41"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "exports": [
+        "RunRecorder",
+        "onReplay"
+      ],
+      "needs": [
+        "sdk-bridge"
+      ],
+      "description": "Optional run recording. Do not enable by default.",
+      "files": [
+        {
+          "path": "src/engine/RunRecorder.ts",
+          "sha256": "47c31ed10fe31943f244f06baf4eb82376526cdc2a5d97d4aeb80903e3bcf2d4"
+        }
+      ]
+    },
+    {
+      "id": "scene-graph",
+      "exports": [
+        "Scene",
+        "Entity",
+        "Component",
+        "Rect",
+        "Sprite",
+        "Text",
+        "Velocity",
+        "Box"
+      ],
+      "needs": [],
+      "description": "Canvas 2D scene/entity components; type references resolve inside the full kit.",
+      "files": [
+        {
+          "path": "src/engine/Scene.ts",
+          "sha256": "1fdb72e6c2146afe7459eaecd2ab0f68e9ff743262a245c07bca85f45ed9c690"
+        },
+        {
+          "path": "src/engine/Entity.ts",
+          "sha256": "d7c91df8ce96b2c80cd9f1a4a49af8e955d8067252f46756e5e7db978e6ea76f"
+        },
+        {
+          "path": "src/engine/Component.ts",
+          "sha256": "24f2f4d4205dad39fe1d4f0ca4f7c9e4c18f12f031cf657eeaa92b5bbbe41186"
+        },
+        {
+          "path": "src/engine/components.ts",
+          "sha256": "44b6cd7ddb8cc33b5466f2149cc14811513e64495a627251554d1fe563226c4e"
+        }
+      ]
+    },
+    {
+      "id": "game-loop",
+      "exports": [
+        "Game"
+      ],
+      "needs": [
+        "input",
+        "fixed-step",
+        "assets",
+        "audio",
+        "sdk-bridge",
+        "replay",
+        "scene-graph"
+      ],
+      "description": "Canvas 2D loop with resize and SDK lifecycle. Includes replay code; the sample demonstrates recording, remove it when not needed.",
+      "files": [
+        {
+          "path": "src/engine/Game.ts",
+          "sha256": "3ed16821e9207796254c074992a7ae2256b59e735a55d1279803df910dd03c14"
+        },
+        {
+          "path": "src/metrics.js",
+          "sha256": "3e05395490e7cd9e22b89aefe7c5eb520615a9ed5d254612759627f074b8d108"
+        },
+        {
+          "path": "src/metrics.d.ts",
+          "sha256": "96f53393e5b1b01995529b57fdd7dab29388ea49fb1bf0c2b96de740d90993ef"
+        }
+      ]
+    },
+    {
+      "id": "object-pool",
+      "exports": [
+        "ObjectPool"
+      ],
+      "needs": [],
+      "description": "Capped reusable objects; no allocation after capacity, no automatic eviction.",
+      "files": [
+        {
+          "path": "src/engine/ObjectPool.ts",
+          "sha256": "205147af7c598ec23c9c0387f3fe76229109f7b3eb9af98b6783f9a355ac09b8"
+        }
+      ]
+    },
+    {
+      "id": "grid-window",
+      "exports": [
+        "gridWindow"
+      ],
+      "needs": [],
+      "description": "Bounded nearest-cell planning for tile or XZ worlds; caller loads/unloads and culls.",
+      "files": [
+        {
+          "path": "src/engine/GridWindow.ts",
+          "sha256": "b4fe50c6e8ae794ec2d7388287e7a23875edaaded44b60fa64a068d8bd99c5cd"
+        }
+      ]
+    },
+    {
+      "id": "frame-sampler",
+      "exports": [
+        "FrameSampler"
+      ],
+      "needs": [],
+      "description": "Bounded local FPS and p95 frame duration samples. No telemetry.",
+      "files": [
+        {
+          "path": "src/engine/FrameSampler.ts",
+          "sha256": "5548440c1d4744a1258594b0ba29adb3805328444c60a6ff8a12f0c5f9981e36"
+        }
+      ]
+    },
+    {
+      "id": "animation-budget",
+      "exports": [
+        "animationBudget"
+      ],
+      "needs": [],
+      "description": "Throttle visual background poses only, with a per-frame cap.",
+      "files": [
+        {
+          "path": "src/engine/AnimationBudget.ts",
+          "sha256": "43d37e4187fcdae53b48aab761f5dcbc1f7b7201e5a955e3c6a0f9f7f494f02c"
+        }
+      ]
+    },
+    {
+      "id": "effect-limits",
+      "exports": [
+        "Effects"
+      ],
+      "needs": [
+        "audio"
+      ],
+      "description": "Optional voice limits and priority for effects.",
+      "files": [
+        {
+          "path": "src/engine/Effects.ts",
+          "sha256": "52d36a194088cbf6a4ec814eec7cf65d75181987e5e1c8962d2fd64f9fd98113"
+        }
+      ]
+    }
+  ]
+}
